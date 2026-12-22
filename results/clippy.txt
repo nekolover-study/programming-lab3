@@ -1,0 +1,2 @@
+    Checking lab3 v0.1.0 (rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s

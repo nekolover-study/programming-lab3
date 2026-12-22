@@ -1,0 +1,27 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 9 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 9 tests from Data
+[ RUN      ] Data.array
+[       OK ] Data.array (0 ms)
+[ RUN      ] Data.single
+[       OK ] Data.single (0 ms)
+[ RUN      ] Data.double_list
+[       OK ] Data.double_list (0 ms)
+[ RUN      ] Data.buffers
+[       OK ] Data.buffers (0 ms)
+[ RUN      ] Data.tree
+[       OK ] Data.tree (0 ms)
+[ RUN      ] Data.chains
+[       OK ] Data.chains (6 ms)
+[ RUN      ] Data.cuckoo
+[       OK ] Data.cuckoo (23 ms)
+[ RUN      ] Data.roundtrip
+[       OK ] Data.roundtrip (1 ms)
+[ RUN      ] Data.errors
+[       OK ] Data.errors (0 ms)
+[----------] 9 tests from Data (31 ms total)
+
+[----------] Global test environment tear-down
+[==========] 9 tests from 1 test suite ran. (31 ms total)
+[  PASSED  ] 9 tests.
