@@ -12,7 +12,7 @@
 #include <doctest/doctest.h>
 #define CASE(x) TEST_CASE(#x)
 #endif
-#include "codec.hpp"
+#include "../include/adt/codec.hpp"
 template <class F> bool fails(F f) {
   try {
     f();

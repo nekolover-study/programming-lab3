@@ -5,25 +5,25 @@ base=$PWD
 out=$base/results
 mkdir -p "$out"
 tmp=$(mktemp -d)
-cp cpp/* "$tmp/"
+cp -r C++/include C++/benchmarks C++/tests "$tmp/"
 cd "$tmp"
-cppcheck --std=c++20 --error-exitcode=1 bench.cpp 2>&1 | tee "$out/cppcheck.txt"
+cppcheck --std=c++20 --error-exitcode=1 benchmarks/main.cpp 2>&1 | tee "$out/cppcheck.txt"
 for suite in Google Boost Doctest; do
  case "$suite" in
  Google) opts=(-DGOOGLE -lgtest_main -lgtest);;
  Boost) opts=(-DBOOST -lboost_unit_test_framework);;
  Doctest) opts=();;
  esac
- g++ -std=c++20 -O0 --coverage tests.cpp "${opts[@]}" -pthread -o "$suite"
+ g++ -std=c++20 -O0 --coverage tests/tests.cpp "${opts[@]}" -pthread -o "$suite"
  ./"$suite" 2>&1 | tee "$out/$suite.txt"
  gcov -j "$suite-tests.gcno" > /dev/null
- python3 "$base/coverage.py" "$suite-tests.gcov.json.gz" "$suite.html"
+ python3 "$base/C++/coverage.py" "$suite-tests.gcov.json.gz" "$suite.html"
  cp "$suite.html" "$out/"
 done
-g++ -std=c++20 -O2 bench.cpp -o bench
+g++ -std=c++20 -O2 benchmarks/main.cpp -o bench
 ./bench | tee "$out/bench-cpp.txt"
 cp sample.bin sample.txt "$out/"
-cd "$base/rust"
+cd "$base/Rust"
 cargo clippy --all-targets -- -D warnings 2>&1 | tee "$out/clippy.txt"
 cargo run --release --quiet | tee "$out/bench-rust.txt"
 mv rust.bin "$out/"; mv rust.txt "$out/sample-rust.txt"
