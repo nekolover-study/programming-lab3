@@ -1,18 +1,19 @@
-#if defined(GOOGLE)
+#if defined(LR3_GTEST)
 #include <gtest/gtest.h>
 #define CASE(x) TEST(Data, x)
 #define CHECK(x) ASSERT_TRUE(x)
-#elif defined(BOOST)
+#elif defined(LR3_BOOST)
 #define BOOST_TEST_MODULE Data
 #include <boost/test/unit_test.hpp>
 #define CASE(x) BOOST_AUTO_TEST_CASE(x)
 #define CHECK(x) BOOST_REQUIRE(x)
-#else
-#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
-#include <doctest/doctest.h>
+#elif defined(LR3_CATCH2)
+#include <catch2/catch_test_macros.hpp>
 #define CASE(x) TEST_CASE(#x)
+#else
+#error "Choose a test framework using CMake"
 #endif
-#include "../include/adt/codec.hpp"
+#include <adt/codec.hpp>
 template <class F> bool fails(F f) {
   try {
     f();

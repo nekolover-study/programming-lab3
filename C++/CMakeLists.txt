@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.24)
+project(lr3 LANGUAGES CXX)
+
+set(CMAKE_CXX_EXTENSIONS OFF)
+option(LR3_ENABLE_COVERAGE "Measure line coverage for each test executable" OFF)
+option(LR3_BUILD_BENCHMARKS "Build Google Benchmark measurements" OFF)
+
+add_library(adt INTERFACE)
+target_include_directories(adt INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_features(adt INTERFACE cxx_std_20)
+
+add_executable(lr3 main.cpp)
+target_link_libraries(lr3 PRIVATE adt)
+
+option(BUILD_TESTING "Build CTest suites" OFF)
+include(CTest)
+if(BUILD_TESTING)
+    include(cmake/Tests.cmake)
+endif()
+if(LR3_ENABLE_COVERAGE)
+    include(cmake/Coverage.cmake)
+endif()
+if(LR3_BUILD_BENCHMARKS)
+    include(cmake/Benchmarks.cmake)
+endif()
